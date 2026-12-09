@@ -57,7 +57,26 @@ group.forEach((name,j)=>{
 data.push({id:nextId++,n:name,c:cat,t:'Сбалансированный, яркий вкус',temp:(cat==='Кофе'||cat==='Чай'&&j<7)?'Горячий':'Холодный',time:cat==='Чай'?8:6,p:1,e:'',color:['yellow','pink','green','cream','coffee','amber'][j%6],d:name+' — простой домашний рецепт с доступными ингредиентами и понятными пропорциями.',food:'Фрукты, лёгкие закуски, печенье или десерт по вкусу.',ing:bases[cat].map(x=>[...x]),steps:methods[cat]});
 });
 });
-data.forEach(x=>{x.photo=photoSet[x.c]||photoSet['Смузи'];});
+const coffeePhotos=[
+'https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=900&q=85',
+'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=900&q=85',
+'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=900&q=85',
+'https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=900&q=85',
+'https://images.unsplash.com/photo-1517701604599-bb29b565090c?w=900&q=85',
+'https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?w=900&q=85',
+'https://images.unsplash.com/photo-1511920170033-f8396924c348?w=900&q=85',
+'https://images.unsplash.com/photo-1521017432531-fbd92d768814?w=900&q=85',
+'https://images.unsplash.com/photo-1559496417-e7f25cb247f3?w=900&q=85',
+'https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?w=900&q=85',
+'https://images.unsplash.com/photo-1498804103079-a6351b050096?w=900&q=85',
+'https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=900&q=85',
+'https://images.unsplash.com/photo-1507133750040-4a8f57021571?w=900&q=85'
+];
+let coffeeIndex=0;
+data.forEach(x=>{
+ if(x.c==='Кофе'){x.photo=coffeePhotos[coffeeIndex%coffeePhotos.length];coffeeIndex++;}
+ else{x.photo=photoSet[x.c]||photoSet['Смузи'];}
+});
 
 const cats=['Все','Лимонады','Коктейли 0%','Кофе','Чай','Молочные','Смузи'];
 function App(){
